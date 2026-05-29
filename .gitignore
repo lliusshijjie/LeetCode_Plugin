@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.claude/
+artifacts/
+*.cjs
+力扣个人助手插件设计文档.md
+CLAUDE.md

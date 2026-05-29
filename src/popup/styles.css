@@ -1,0 +1,444 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 380px;
+  max-width: 420px;
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  color: #1f2937;
+  background: #f7f8fa;
+}
+
+button,
+select {
+  font: inherit;
+}
+
+.popup-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+h2 {
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.status-message {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #087443;
+  animation: status-message-blink 0.7s ease-out;
+}
+
+@keyframes status-message-blink {
+  0% {
+    opacity: 0.3;
+  }
+
+  35% {
+    opacity: 1;
+  }
+
+  70% {
+    opacity: 0.45;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+.status {
+  min-width: 54px;
+  padding: 4px 8px;
+  border: 1px solid #d0d5dd;
+  border-radius: 999px;
+  text-align: center;
+  font-size: 11px;
+  color: #475467;
+  background: #ffffff;
+}
+
+.status.ready {
+  border-color: #7cc6a4;
+  color: #087443;
+  background: #ecfdf3;
+}
+
+.status.error {
+  border-color: #f0a7a7;
+  color: #b42318;
+  background: #fff1f3;
+}
+
+.meta-grid,
+.analysis-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.meta {
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid #e4e7ec;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.meta span {
+  display: block;
+  font-size: 11px;
+  color: #667085;
+}
+
+.meta strong {
+  display: block;
+  overflow: hidden;
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+  color: #667085;
+}
+
+.field small {
+  line-height: 1.5;
+  color: #667085;
+}
+
+select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  color: #1f2937;
+  background: #ffffff;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+button {
+  min-height: 34px;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  color: #1f2937;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  border-color: #98a2b3;
+  background: #f2f4f7;
+}
+
+button:disabled {
+  color: #98a2b3;
+  cursor: not-allowed;
+  background: #f2f4f7;
+}
+
+.secondary {
+  min-height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+
+.panel {
+  padding: 10px;
+  border: 1px solid #e4e7ec;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.panel-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.panel-title span {
+  font-size: 11px;
+  color: #667085;
+}
+
+.inline-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.suggestions,
+.changes {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.suggestions li,
+.changes li {
+  display: grid;
+  gap: 2px;
+  padding: 8px;
+  border-radius: 8px;
+  background: #f7f8fa;
+  font-size: 12px;
+}
+
+.suggestions strong {
+  font-size: 12px;
+}
+
+.suggestions span {
+  color: #667085;
+}
+
+.changes li {
+  grid-template-columns: 1fr auto;
+}
+
+.changes span {
+  color: #087443;
+}
+
+.empty {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #667085;
+}
+
+.diff-panel pre {
+  overflow: auto;
+  max-height: 220px;
+  margin: 8px 0 0;
+  padding: 8px;
+  border-radius: 8px;
+  background: #101828;
+}
+
+.code-preview pre {
+  overflow: auto;
+  max-height: 360px;
+  margin: 8px 0 0;
+  padding: 8px;
+  border-radius: 8px;
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #344054;
+  background: #f2f4f7;
+  white-space: pre;
+}
+
+.preview-expand {
+  min-height: auto;
+  margin-top: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  font-size: 12px;
+  color: #175cd3;
+  text-align: left;
+  background: transparent;
+}
+
+.preview-expand:hover:not(:disabled) {
+  text-decoration: underline;
+  border: 0;
+  background: transparent;
+}
+
+.fullscreen-trigger {
+  min-height: 24px;
+  padding: 0 10px;
+}
+
+.diff-panel code {
+  display: block;
+  min-height: 18px;
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #e4e7ec;
+  white-space: pre;
+}
+
+.diff-panel code.added {
+  color: #86efac;
+}
+
+.diff-panel code.removed {
+  color: #fca5a5;
+}
+
+.ai-settings-panel {
+  display: grid;
+  gap: 10px;
+}
+
+.ai-settings-panel label {
+  display: grid;
+  gap: 5px;
+  font-size: 12px;
+  color: #667085;
+}
+
+.ai-settings-panel input:not([type="checkbox"]),
+.ai-settings-panel textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  font: inherit;
+  color: #1f2937;
+}
+
+.ai-settings-panel textarea {
+  resize: vertical;
+}
+
+.api-key-row {
+  display: grid;
+  grid-template-columns: 1fr 52px;
+  gap: 6px;
+}
+
+.icon-button {
+  min-height: 34px;
+  padding: 0;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.icon-eye {
+  width: 18px;
+  height: 18px;
+}
+
+
+.profile-select-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+}
+
+.profile-select-row select {
+  min-width: 0;
+}
+
+.profile-select-row button {
+  white-space: nowrap;
+}
+
+/* Markdown body */
+.markdown-body {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #1f2937;
+}
+
+.markdown-body h3 {
+  margin: 12px 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.markdown-body h4 {
+  margin: 10px 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #344054;
+}
+
+.markdown-body p {
+  margin: 4px 0;
+  color: #475467;
+}
+
+.markdown-body ul {
+  margin: 4px 0;
+  padding-left: 18px;
+  list-style: disc;
+  color: #475467;
+}
+
+.markdown-body li {
+  margin: 2px 0;
+}
+
+.markdown-body strong {
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.markdown-body code {
+  padding: 1px 4px;
+  border-radius: 4px;
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 11px;
+  color: #b42318;
+  background: #fef2f2;
+}
+
+.markdown-body pre {
+  overflow: auto;
+  max-height: 260px;
+  margin: 8px 0;
+  padding: 10px;
+  border-radius: 8px;
+  background: #101828;
+}
+
+.markdown-body pre code {
+  padding: 0;
+  border-radius: 0;
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #e4e7ec;
+  background: transparent;
+}
